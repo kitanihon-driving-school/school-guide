@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#174d32">
+<title>PDF案内</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Yu Gothic", Meiryo, sans-serif;
+  background: #f3f6f3;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+header {
+  background: #174d32;
+  color: white;
+  padding: 12px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: bold;
+}
+#viewer {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: white;
+}
+footer {
+  padding: 10px;
+  text-align: center;
+  background: white;
+}
+button {
+  background: #174d32;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 13px 40px;
+  font-size: 20px;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<header>ご案内資料</header>
+
+<iframe id="viewer" title="PDF閲覧画面"></iframe>
+
+<footer>
+  <button onclick="history.back()">閉じる</button>
+</footer>
+
+<script>
+const params = new URLSearchParams(location.search);
+const file = params.get("file");
+
+if (file && /^pdf\/[a-zA-Z0-9_-]+\.pdf$/.test(file)) {
+  const pdfUrl = new URL(file, location.href).href;
+  document.getElementById("viewer").src =
+    "https://docs.google.com/gview?embedded=1&url=" +
+    encodeURIComponent(pdfUrl);
+} else {
+  document.getElementById("viewer").src = "about:blank";
+  document.querySelector("header").textContent = "資料を指定してください";
+}
+</script>
+
+</body>
+</html>
