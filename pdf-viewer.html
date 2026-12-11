@@ -185,7 +185,10 @@ async function startViewer() {
     pdfjsLib.GlobalWorkerOptions.workerSrc =
       "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
-    pdfDoc = await pdfjsLib.getDocument(file).promise;
+    pdfDoc = await pdfjsLib.getDocument({
+  url: file,
+  useSystemFonts: true
+}).promise;
 
     await showPage(1);
 
