@@ -82,7 +82,7 @@ button:disabled {
 
 <body>
 
-<header>追加料金のご案内</header>
+<header id="viewer-title">PDFを表示しています</header>
 
 <div id="status">PDFを読み込んでいます...</div>
 
@@ -102,6 +102,25 @@ button:disabled {
 <script>
 const params = new URLSearchParams(location.search);
 const file = params.get("file");
+const titles = {
+  "pdf/fee-futsu.pdf": "普通車の追加料金のご案内",
+  "pdf/fee-chugata.pdf": "中型車の追加料金のご案内",
+  "pdf/fee-jun-chugata.pdf": "準中型車の追加料金のご案内",
+  "pdf/fee-daitoku.pdf": "大型特殊車の追加料金のご案内",
+  "pdf/fee-nirin.pdf": "二輪車の追加料金のご案内",
+  "pdf/fee-shinsa.pdf": "審査の追加料金のご案内",
+  "pdf/kiyaku.pdf": "利用規約",
+  "pdf/buscatch.pdf": "送迎バス予約システム",
+  "pdf/ondora.pdf": "オンライン学科",
+  "pdf/mantensama.pdf": "満点様",
+  "pdf/howtoproceed.pdf": "入校から卒業までの流れ",
+  "pdf/reservation.pdf": "予約方法",
+  "pdf/kennai.pdf": "富山県内の免許センターで受験される方",
+  "pdf/kengai.pdf": "富山県外の免許センターで受験される方"
+};
+
+document.getElementById("viewer-title").textContent =
+  titles[file] || "PDF案内";
 
 const allowedFiles = [
   "pdf/fee-futsu.pdf",
