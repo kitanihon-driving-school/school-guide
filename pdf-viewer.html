@@ -8,15 +8,18 @@
 <title>PDF案内</title>
 <style>
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   font-family: "Yu Gothic", Meiryo, sans-serif;
   background: #f3f6f3;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
-  height: 100dvh;
 }
+
 header {
+  flex: 0 0 auto;
   background: #174d32;
   color: white;
   padding: 12px;
@@ -24,51 +27,180 @@ header {
   font-size: 20px;
   font-weight: bold;
 }
-#viewer {
-  flex: 1;
-  width: 100%;
-  border: 0;
-  background: white;
-}
-footer {
+
+#status {
   padding: 10px;
   text-align: center;
-  background: white;
+  color: #333;
 }
+
+#pdf-area {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  text-align: center;
+  padding: 8px;
+}
+
+canvas {
+  max-width: 100%;
+  height: auto;
+  background: white;
+  box-shadow: 0 1px 5px #aaa;
+}
+
+footer {
+  flex: 0 0 auto;
+  padding: 10px;
+  background: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 button {
   background: #174d32;
   color: white;
   border: 0;
   border-radius: 8px;
-  padding: 13px 40px;
-  font-size: 20px;
+  padding: 12px 18px;
+  font-size: 17px;
   font-weight: bold;
+}
+
+button:disabled {
+  opacity: 0.4;
+}
+
+#close {
+  background: #555;
 }
 </style>
 </head>
+
 <body>
 
-<header>ご案内資料</header>
+<header>追加料金のご案内</header>
 
-<iframe id="viewer" title="PDF閲覧画面"></iframe>
+<div id="status">PDFを読み込んでいます...</div>
+
+<main id="pdf-area">
+  <canvas id="pdf-canvas"></canvas>
+</main>
 
 <footer>
-  <button onclick="history.back()">閉じる</button>
+  <button id="prev">前のページ</button>
+  <span id="page-info">- / -</span>
+  <button id="next">次のページ</button>
+  <button id="close" onclick="history.back()">閉じる</button>
 </footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
 <script>
 const params = new URLSearchParams(location.search);
 const file = params.get("file");
 
-if (file && /^pdf\/[a-zA-Z0-9_-]+\.pdf$/.test(file)) {
-  const pdfUrl = new URL(file, location.href).href;
-  document.getElementById("viewer").src =
-    "https://docs.google.com/gview?embedded=1&url=" +
-    encodeURIComponent(pdfUrl);
-} else {
-  document.getElementById("viewer").src = "about:blank";
-  document.querySelector("header").textContent = "資料を指定してください";
+const allowedFiles = [
+  "pdf/fee-futsu.pdf",
+  "pdf/fee-chugata.pdf",
+  "pdf/fee-jun-chugata.pdf",
+  "pdf/fee-daitoku.pdf",
+  "pdf/fee-nirin.pdf",
+  "pdf/fee-shinsa.pdf"
+];
+
+const status = document.getElementById("status");
+const canvas = document.getElementById("pdf-canvas");
+const ctx = canvas.getContext("2d");
+
+let pdfDoc = null;
+let pageNum = 1;
+let rendering = false;
+
+async function showPage(num) {
+  if (!pdfDoc || rendering) return;
+
+  rendering = true;
+  status.textContent = "表示しています...";
+
+  try {
+    const page = await pdfDoc.getPage(num);
+    const area = document.getElementById("pdf-area");
+    const original = page.getViewport({ scale: 1 });
+    const scale = Math.min(
+      (area.clientWidth - 16) / original.width,
+      2
+    );
+
+    const viewport = page.getViewport({ scale });
+
+    canvas.width = Math.floor(viewport.width);
+    canvas.height = Math.floor(viewport.height);
+
+    await page.render({
+      canvasContext: ctx,
+      viewport: viewport
+    }).promise;
+
+    pageNum = num;
+    document.getElementById("page-info").textContent =
+      pageNum + " / " + pdfDoc.numPages;
+
+    document.getElementById("prev").disabled = pageNum <= 1;
+    document.getElementById("next").disabled =
+      pageNum >= pdfDoc.numPages;
+
+    status.textContent = "";
+  } catch (error) {
+    status.textContent = "PDFの表示に失敗しました。";
+    console.error(error);
+  }
+
+  rendering = false;
 }
+
+async function startViewer() {
+  try {
+    if (!window.pdfjsLib) {
+      throw new Error("PDF.jsを読み込めませんでした");
+    }
+
+    if (!allowedFiles.includes(file)) {
+      throw new Error("PDFファイルが指定されていません");
+    }
+
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+    pdfDoc = await pdfjsLib.getDocument(file).promise;
+
+    await showPage(1);
+
+  } catch (error) {
+    status.textContent =
+      "PDFを読み込めませんでした。通信状態とファイル名を確認してください。";
+    console.error(error);
+  }
+}
+
+document.getElementById("prev").onclick = () => {
+  if (pageNum > 1) showPage(pageNum - 1);
+};
+
+document.getElementById("next").onclick = () => {
+  if (pdfDoc && pageNum < pdfDoc.numPages) {
+    showPage(pageNum + 1);
+  }
+};
+
+window.addEventListener("resize", () => {
+  if (pdfDoc) showPage(pageNum);
+});
+
+startViewer();
 </script>
 
 </body>
