@@ -1,1 +1,17 @@
-
+{
+  "name": "北日本自動車学校 合宿生入校案内",
+  "short_name": "合宿生案内",
+  "start_url": "./gasshuku.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f6f3",
+  "theme_color": "#174d32",
+  "icons": [
+    {
+      "src": "./images/kitanihon_logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
