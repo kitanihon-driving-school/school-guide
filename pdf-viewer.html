@@ -96,9 +96,11 @@ button:disabled {
   <button id="next">次のページ</button>
   <button id="close" onclick="history.back()">閉じる</button>
 </footer>
-
+<!--
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-
+  -->
+<script src="./pdfjs/pdf.min.js"></script>
+  
 <script>
 const params = new URLSearchParams(location.search);
 const file = params.get("file");
