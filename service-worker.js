@@ -8,6 +8,10 @@ const CORE_FILES = [
   "./manifest-tsugakusei.json",
   "./manifest-gasshuku.json",
   "./images/kitanihon_logo.png",
+  "./icon-tsugakusei-192.png",
+  "./icon-tsugakusei-512.png",
+  "./icon-gasshuku-192.png",
+  "./icon-gasshuku-512.png",
   "./pdfjs/pdf.min.js",
   "./pdfjs/pdf.worker.min.js"
 ];
