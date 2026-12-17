@@ -211,8 +211,13 @@ async function startViewer() {
       throw new Error("PDFファイルが指定されていません");
     }
 
+    <!--
     pdfjsLib.GlobalWorkerOptions.workerSrc =
       "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    -->
+
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+  "./pdfjs/pdf.worker.min.js";
 
     pdfDoc = await pdfjsLib.getDocument({
   url: file,
