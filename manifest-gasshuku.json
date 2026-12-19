@@ -1,5 +1,6 @@
 {
   "name": "北日本自動車学校 合宿生入校案内",
+  "id": "./gasshuku.html",
   "short_name": "合宿生案内",
   "start_url": "./gasshuku.html",
   "scope": "./",
