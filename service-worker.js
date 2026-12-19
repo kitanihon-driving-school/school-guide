@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "school-guide-v2";
+const CACHE_NAME = "school-guide-v3";
 
 const CORE_FILES = [
   "./tsugakusei.html",
