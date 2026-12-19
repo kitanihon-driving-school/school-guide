@@ -31,17 +31,19 @@ header {
 }
 
 #status {
-  padding: 10px;
+  flex: 0 0 auto;
+  padding: 4px;
   text-align: center;
   color: #333;
+  font-size: 14px;
 }
 
 #pdf-area {
-  flex: 1;
+  flex: 1 1 0;
   min-height: 0;
   overflow: auto;
   text-align: center;
-  padding: 8px;
+  padding: 4px;
 }
 
 canvas {
@@ -53,13 +55,13 @@ canvas {
 
 footer {
   flex: 0 0 auto;
-  padding: 10px;
+  padding: 5px;
   background: white;
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+  gap: 6px;
+  flex-wrap: nowrap;
 }
 
 button {
@@ -67,9 +69,10 @@ button {
   color: white;
   border: 0;
   border-radius: 8px;
-  padding: 12px 18px;
-  font-size: 17px;
+  padding: 9px 12px;
+  font-size: 15px;
   font-weight: bold;
+  white-space: nowrap;
 }
 
 button:disabled {
